@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="BalanceScale/BalanceScale.csproj" />
+  <Project Path="BalanceScale/BalanceScale.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
