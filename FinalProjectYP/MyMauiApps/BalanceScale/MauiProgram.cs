@@ -1,4 +1,11 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using SQLitePCL;
+using BalanceScale.services;
+using BalanceScale.Views;
+using BalanceScale.ViewModels;
 
 namespace BalanceScale
 {
@@ -16,7 +23,9 @@ namespace BalanceScale
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
+            builder.Services.AddSingleton<MainViewModel>();
+            builder.Services.AddSingleton<MainPage>();
 #endif
 
             return builder.Build();
