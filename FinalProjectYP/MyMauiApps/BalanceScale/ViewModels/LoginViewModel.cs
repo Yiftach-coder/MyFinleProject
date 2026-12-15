@@ -81,7 +81,7 @@ namespace BalanceScale.ViewModels
                 await ShowAlertAsync("Welcome back", $"Hello, {user.Username}!", "OK");
                 //await Shell.Current.GoToAsync("MainPage");
                 // ה- // קריטי כדי להחליף את מצב המסך הראשי ולפתוח את תפריט הצד
-                await Shell.Current.GoToAsync("//MainPage");
+                await Shell.Current.GoToAsync("MainPage");
             }
             else
             {

@@ -8,5 +8,11 @@ namespace BalanceScale.ViewModels
     public class MainViewModel : BaseViewModel
     {
         private readonly IDatabaseService? _databaseService;
+
+        public MainViewModel(IDatabaseService databaseService)
+        {
+            _databaseService = databaseService;
+            Title = "Name_Of_Project";
+        }
     }
 }
