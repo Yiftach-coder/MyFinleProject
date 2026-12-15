@@ -1,10 +1,25 @@
-﻿namespace BalanceScale
+﻿using BalanceScale.Views;
+using Models;
+namespace BalanceScale
 {
     public partial class AppShell : Shell
     {
         public AppShell()
         {
             InitializeComponent();
+            Routing.RegisterRoute("LoginPage", typeof(LoginPage));
+            Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
+            Routing.RegisterRoute("MainPage", typeof(MainPage));
         }
+
+        //private async void OnLogoutMenuItemClicked(object sender, EventArgs e)
+        //{
+        //    // 1. איפוס המשתמש המחובר בסשן הגלובלי
+        //    AppSession.CurrentUser = null;
+
+        //    // 2. סגירת התפריט וניווט חזרה למסך השער
+        //    Shell.Current.FlyoutIsPresented = false;
+        //    await Shell.Current.GoToAsync("//WelcomePage");
+        //}
     }
 }

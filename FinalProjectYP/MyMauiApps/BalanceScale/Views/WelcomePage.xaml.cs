@@ -1,11 +1,20 @@
-using BalanceScale.ViewModels;
-namespace BalanceScale.Views;
-
-public partial class WelcomePage : ContentPage
+using ViewModels;
+namespace BalanceScale.Views
 {
-    public WelcomePage(WelcomeViewModel viewModel)
+    public partial class WelcomePage : ContentPage
     {
-        InitializeComponent();
-        BindingContext = viewModel;
+        public WelcomePage() : this(new WelcomeViewModel())
+        {
+
+        }
+        public WelcomePage(WelcomeViewModel viewModel)
+        {
+            InitializeComponent();
+            BindingContext = viewModel;
+        }
+        private async void OnLoginClicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("LoginPage");
+        }
     }
-} 
+}

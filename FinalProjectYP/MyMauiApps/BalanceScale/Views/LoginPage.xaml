@@ -33,7 +33,7 @@
                 <VerticalStackLayout Spacing="5">
                     <Label Text="Username" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
                     <Entry Text="{Binding Username, Mode=TwoWay}" 
-                           Placeholder="Enter username..."
+                           Placeholder="Enter username"
                            HeightRequest="45" />
                 </VerticalStackLayout>
 
@@ -41,7 +41,7 @@
                 <VerticalStackLayout Spacing="5">
                     <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
                     <Entry Text="{Binding Password, Mode=TwoWay}" 
-                           Placeholder="Enter password..."
+                           Placeholder="Enter password"
                            IsPassword="True"
                            HeightRequest="45" />
                 </VerticalStackLayout>

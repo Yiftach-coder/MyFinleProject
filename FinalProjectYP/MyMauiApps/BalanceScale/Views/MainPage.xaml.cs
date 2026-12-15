@@ -1,11 +1,17 @@
-﻿using BalanceScale.ViewModels;
-namespace BalanceScale.Views;
+﻿using BalanceScale.services;
+using BalanceScale.ViewModels;
 
-public partial class MainPage : ContentPage
+namespace BalanceScale.Views
 {
-    public MainPage(MainViewModel viewModel) 
+    public partial class MainPage : ContentPage
     {
-        InitializeComponent();
-        BindingContext = viewModel;
+        
+        public MainPage(MainViewModel viewModel)
+        {
+            InitializeComponent();
+            BindingContext = viewModel;
+        }
+
+        
     }
 }

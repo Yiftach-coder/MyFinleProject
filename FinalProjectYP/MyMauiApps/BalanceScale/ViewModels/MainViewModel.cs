@@ -1,5 +1,7 @@
 ﻿using BalanceScale.services;
 using ViewModels;
+using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace BalanceScale.ViewModels
 {

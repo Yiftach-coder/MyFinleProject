@@ -5,7 +5,15 @@ namespace BalanceScale.services
 {
     public class SQLiteDatabaseService : IDatabaseService
     {
-        Task InitializeAsync();
+        public async Task InitializeAsync()
+        {
+            if (_connection != null)
+                return;
+
+            _connection = new SQLiteAsyncConnection(_databasePath, _flags);
+            await _connection.CreateTableAsync<User>();
+            await SeedInitialDataAsync();
+        }
         private SQLiteAsyncConnection? _connection;
         private readonly string _databasePath;
         private readonly SQLiteOpenFlags _flags;
@@ -13,23 +21,22 @@ namespace BalanceScale.services
         public SQLiteDatabaseService() : this(Constants.DatabasePath, Constants.Flags)
         {
         }
-        public SeedInitialDataAsync()
+        public async Task SeedInitialDataAsync()
         {
-            // בדיקה אם יש משתמשים קיימים במסד הנתונים
-            var existingUsers = await _connection!.Table<User>().ToListAsync();
-            if (existingUsers.Count == 0)
+            if (_connection == null) return;
+            
+            var count = await _connection.Table<User>().CountAsync();
+            if (count == 0)
             {
-                // אם אין משתמשים, ניצור משתמש ברירת מחדל
-                var defaultUser = new User
+                await _connection.InsertAsync(new User
                 {
                     Username = "admin",
+                    Password = "123", 
                     Email = "admin@gmail.com",
-                    Password = "admin123"
-
-                };
-                await _connection!.InsertAsync(defaultUser);
+                    Role = "Admin"
+                });
             }
-            
+
         }
 
         public SQLiteDatabaseService(string databasePath, SQLiteOpenFlags flags = Constants.Flags)
