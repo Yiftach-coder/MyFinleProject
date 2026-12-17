@@ -1,12 +1,76 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BalanceScale.ViewModels"
              x:Class="BalanceScale.Views.UpdateUserDetail"
-             Title="UpdateUserDetail">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             x:DataType="vm:UpdateUserDetailViewModel"
+             Title="{Binding Title}"
+             FlowDirection="LeftToRight">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="20"
+                             MaximumWidthRequest="450"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
+
+            <Label Text="Update Your Details"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Change your details below."
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Username"
+                       FontAttributes="Bold"/>
+
+                <Entry Text="{Binding Username}"
+                       Placeholder="Enter your username"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Password"
+                        FontAttributes="Bold"/>
+
+                <Entry Text="{Binding Password}"
+                        Placeholder="Enter new password"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Confirm Password"
+                        FontAttributes="Bold"/>
+
+                <Entry Text="{Binding ConfirmPassword}"
+                        Placeholder="Confirm new password"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Email"
+                       FontAttributes="Bold"/>
+
+                <Entry Text="{Binding Email}"
+                       Placeholder="Enter your email"
+                       Keyboard="Email"/>
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"/>
+
+            <Button Text="Save Changes"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsNotLoading}"
+                    HeightRequest="50"/>
+
+            <Button Text="Cancel"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    HeightRequest="50"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

@@ -10,16 +10,18 @@ namespace BalanceScale
             Routing.RegisterRoute("LoginPage", typeof(LoginPage));
             Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
             Routing.RegisterRoute("MainPage", typeof(MainPage));
+            Routing.RegisterRoute("UpdateUserDetail",typeof(UpdateUserDetail));
+            Routing.RegisterRoute("AdminPage", typeof(AdminPage));
         }
 
-        //private async void OnLogoutMenuItemClicked(object sender, EventArgs e)
-        //{
-        //    // 1. איפוס המשתמש המחובר בסשן הגלובלי
-        //    AppSession.CurrentUser = null;
+        private async void OnLogoutMenuItemClicked(object sender, EventArgs e)
+        {
+            // 1. איפוס המשתמש המחובר בסשן הגלובלי
+            AppSession.CurrentUser = null;
 
-        //    // 2. סגירת התפריט וניווט חזרה למסך השער
-        //    Shell.Current.FlyoutIsPresented = false;
-        //    await Shell.Current.GoToAsync("//WelcomePage");
-        //}
+            // 2. סגירת התפריט וניווט חזרה למסך השער
+            Shell.Current.FlyoutIsPresented = false;
+            await Shell.Current.GoToAsync("//WelcomePage");
+        }
     }
 }

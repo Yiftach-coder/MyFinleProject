@@ -92,5 +92,82 @@ namespace BalanceScale.services
             var result = await _connection!.InsertAsync(user);
             return result > 0;
         }
+        // UpdateUserDetail - Updates user's details (username, password, email) while ensuring username uniqueness
+        public async Task<bool> UpdateUserAsync(User user)
+        {
+            await InitializeAsync();
+
+            var existingUser = await _connection!.Table<User>()
+                .Where(u => u.Username.ToLower() == user.Username.ToLower()
+                            && u.Id != user.Id)
+                .FirstOrDefaultAsync();
+
+            if (existingUser != null)
+                return false;
+
+            int result = await _connection.UpdateAsync(user);
+
+            return result > 0;
+        }
+        // Admin functionalities for managing users
+        public async Task<List<User>> GetAllUsersAsync()
+        {
+            await InitializeAsync();
+
+            return await _connection!.Table<User>().ToListAsync();
+        }
+
+        public async Task<bool> UpdateUserRoleAsync(int userId, string role)
+        {
+            await InitializeAsync();
+
+            if (role != "Admin" && role != "Player")
+                return false;
+
+            var user = await _connection!.Table<User>()
+                .Where(u => u.Id == userId)
+                .FirstOrDefaultAsync();
+
+            if (user == null)
+                return false;
+
+            if (user.Role == "Admin" && role != "Admin")
+            {
+                int adminCount = await _connection.Table<User>()
+                    .Where(u => u.Role == "Admin")
+                    .CountAsync();
+
+                if (adminCount <= 1)
+                    return false;
+            }
+
+            user.Role = role;
+
+            return await _connection.UpdateAsync(user) > 0;
+        }
+
+        public async Task<bool> DeleteUserAsync(int userId)
+        {
+            await InitializeAsync();
+
+            var user = await _connection!.Table<User>()
+                .Where(u => u.Id == userId)
+                .FirstOrDefaultAsync();
+
+            if (user == null)
+                return false;
+
+            if (user.Role == "Admin")
+            {
+                int adminCount = await _connection.Table<User>()
+                    .Where(u => u.Role == "Admin")
+                    .CountAsync();
+
+                if (adminCount <= 1)
+                    return false;
+            }
+
+            return await _connection.DeleteAsync(user) > 0;
+        }
     }
 }

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BalanceScale.Views.AdminPage"
+             Title="Admin Panel"
+             FlowDirection="LeftToRight">
+
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+
+            <Label Text="User Management"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="View users, change their roles, or delete accounts."
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"/>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"/>
+
+            <CollectionView ItemsSource="{Binding Users}"
+                            SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="No users found."
+                           HorizontalOptions="Center"
+                           Padding="20"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15"
+                               Margin="0,5"
+                               BorderColor="Gray"
+                               CornerRadius="10">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Label Text="{Binding Username}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Email}"
+                                       FontSize="14"/>
+
+                                <Label Text="User Role"
+                                       FontAttributes="Bold"/>
+
+                                <Picker Title="Select Role"
+                                        SelectedItem="{Binding Role, Mode=TwoWay}">
+                                    <Picker.ItemsSource>
+                                        <x:Array Type="{x:Type x:String}">
+                                            <x:String>Player</x:String>
+                                            <x:String>Admin</x:String>
+                                        </x:Array>
+                                    </Picker.ItemsSource>
+                                </Picker>
+
+                                <Button Text="Save Role"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.UpdateRoleCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                                <Button Text="Delete User"
+                                        BackgroundColor="IndianRed"
+                                        TextColor="White"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteUserCommand}"
+                                        CommandParameter="{Binding .}"/>
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

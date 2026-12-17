@@ -21,6 +21,7 @@ namespace Models
 
         // הגדרת תפקיד המשתמש: "Admin" או "Customer"
         [NotNull]
-        public string Role { get; set; } = "Player";
+        public string Role { get; set; } = "Guest";
+
     }
 }
