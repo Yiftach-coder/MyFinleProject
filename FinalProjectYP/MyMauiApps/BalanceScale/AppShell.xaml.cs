@@ -12,6 +12,7 @@ namespace BalanceScale
             Routing.RegisterRoute("MainPage", typeof(MainPage));
             Routing.RegisterRoute("UpdateUserDetail",typeof(UpdateUserDetail));
             Routing.RegisterRoute("AdminPage", typeof(AdminPage));
+            Routing.RegisterRoute("About", typeof(About));
         }
 
         private async void OnLogoutMenuItemClicked(object sender, EventArgs e)

@@ -28,7 +28,7 @@
     <FlyoutItem Title="About" Icon="dotnet_bot.png">
         <ShellContent
                 Title="About"
-                ContentTemplate="{DataTemplate views:AboutPage}"
+                ContentTemplate="{DataTemplate local:Views.About}"
                 Route="AboutPage" />
     </FlyoutItem>
 
