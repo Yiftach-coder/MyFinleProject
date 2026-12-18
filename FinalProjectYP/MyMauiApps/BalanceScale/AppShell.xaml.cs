@@ -16,6 +16,8 @@ namespace BalanceScale
             Routing.RegisterRoute("HowToPlayPage", typeof(HowToPlayPage));
             Routing.RegisterRoute("Statistics", typeof(StatisticsPage));
             Routing.RegisterRoute("OnlineOrBots", typeof(OnlineOrBots));
+            Routing.RegisterRoute("OnlineGameSetupPage", typeof(OnlineGameSetupPage));
+            Routing.RegisterRoute("BotGameSetupPage", typeof(BotGameSetupPage));
         }
 
         private async void OnLogoutMenuItemClicked(object sender, EventArgs e)
