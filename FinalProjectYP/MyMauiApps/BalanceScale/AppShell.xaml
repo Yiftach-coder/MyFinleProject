@@ -30,8 +30,6 @@
                 Route="AboutPage" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Logout" Route="Logout" Icon="dotnet_bot.png">
-        <ShellContent ContentTemplate="{DataTemplate local:Views.WelcomePage}" />
-    </FlyoutItem>
-
+    <MenuItem Text="Logout" 
+          Clicked="OnLogoutMenuItemClicked" />
 </Shell>
