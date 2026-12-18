@@ -7,10 +7,11 @@ namespace BalanceScale
         public AppShell()
         {
             InitializeComponent();
+
             Routing.RegisterRoute("LoginPage", typeof(LoginPage));
             Routing.RegisterRoute("RegisterPage", typeof(RegisterPage));
             Routing.RegisterRoute("MainPage", typeof(MainPage));
-            Routing.RegisterRoute("UpdateUserDetail",typeof(UpdateUserDetail));
+            Routing.RegisterRoute("UpdateUserDetail", typeof(UpdateUserDetail));
             Routing.RegisterRoute("AdminPage", typeof(AdminPage));
             Routing.RegisterRoute("About", typeof(About));
             Routing.RegisterRoute("HowToPlayPage", typeof(HowToPlayPage));
@@ -18,6 +19,15 @@ namespace BalanceScale
             Routing.RegisterRoute("OnlineOrBots", typeof(OnlineOrBots));
             Routing.RegisterRoute("OnlineGameSetupPage", typeof(OnlineGameSetupPage));
             Routing.RegisterRoute("BotGameSetupPage", typeof(BotGameSetupPage));
+
+            UpdateAdminVisibility();
+
+            Navigated += (sender, args) => UpdateAdminVisibility();
+        }
+
+        private void UpdateAdminVisibility()
+        {
+            AdminFlyoutItem.IsVisible = AppSession.IsAdmin;
         }
 
         private async void OnLogoutMenuItemClicked(object sender, EventArgs e)

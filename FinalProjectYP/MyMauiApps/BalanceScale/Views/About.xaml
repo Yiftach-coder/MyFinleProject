@@ -3,10 +3,67 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.About"
              Title="About">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="20">
+
+            <Label
+                Text="BalanceScale"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,15,0,10" />
+
+            <Label
+                Text="About the Game"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="BalanceScale is a strategy game where players compete by choosing numbers between 0 and 100. The goal is to choose the number closest to a target calculated from the average of all players' choices."
+                FontSize="16" />
+
+            <BoxView HeightRequest="1" Color="Gray" />
+
+            <Label
+                Text="Game Features"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="• Play against computer-controlled bots.&#10;&#10;• Compete with other players online.&#10;&#10;• Progress through multiple rounds.&#10;&#10;• Experience three special rules that are introduced as players get eliminated.&#10;&#10;• Try to survive until the end and become the winner."
+                FontSize="16" />
+
+            <BoxView HeightRequest="1" Color="Gray" />
+
+            <Label
+                Text="The Goal"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="Think strategically, predict your opponents' choices, and adapt to the changing rules. Every decision can affect your chances of winning."
+                FontSize="16" />
+
+            <BoxView HeightRequest="1" Color="Gray" />
+
+            <Label
+                Text="Application Information"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="Application: BalanceScale&#10;Version: 1.0"
+                FontSize="16" />
+
+            <Label
+                Text="Thank you for playing BalanceScale!"
+                FontSize="18"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                Margin="0,15,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

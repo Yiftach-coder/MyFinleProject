@@ -3,25 +3,30 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
-            <Button
-                Text="Update My Details"
-                Command="{Binding UpdateUserDetailCommand}"
-                BackgroundColor="DodgerBlue"
-                TextColor="White"
-                Margin="10"/>
-            
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center">
 
-            
-        </VerticalStackLayout>
-    </ScrollView>
+        <Label
+            Text="BalanceScale"
+            FontSize="32"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            Margin="0,0,0,30" />
+
+        <Button
+            Text="How to Play"
+            Command="{Binding HowToPlayCommand}" />
+
+        <Button
+            Text="Play"
+            Command="{Binding PlayCommand}" />
+
+        <Button
+            Text="Statistics"
+            Command="{Binding StatisticsCommand}" />
+
+    </VerticalStackLayout>
 
 </ContentPage>

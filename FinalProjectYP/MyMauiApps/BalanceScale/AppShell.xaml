@@ -9,19 +9,17 @@
     FlowDirection="LeftToRight">
 
 
-    <FlyoutItem Title="Welcome" Icon="dotnet_bot.png">
-        <ShellContent
-            Title="Welcome"
-            ContentTemplate="{DataTemplate local:Views.WelcomePage}"
-            Route="WelcomePage"
-            Shell.FlyoutBehavior="Disabled" />
-    </FlyoutItem>
+    <ShellContent
+        ContentTemplate="{DataTemplate local:Views.WelcomePage}"
+        Route="WelcomePage"
+        Shell.FlyoutItemIsVisible="False"
+        Shell.FlyoutBehavior="Disabled" />
 
-    <FlyoutItem Title="myapp" Route="MainPage" Icon="dotnet_bot.png">
+    <FlyoutItem Title="Menu" Route="MainPage" Icon="dotnet_bot.png">
         <ShellContent ContentTemplate="{DataTemplate local:Views.MainPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Admin" Route="AdminPage" Icon="dotnet_bot.png">
+    <FlyoutItem x:Name="AdminFlyoutItem" Title="Admin" Route="AdminPage" Icon="dotnet_bot.png">
         <ShellContent ContentTemplate="{DataTemplate local:Views.AdminPage}" />
     </FlyoutItem>
 
@@ -32,6 +30,8 @@
                 Route="AboutPage" />
     </FlyoutItem>
 
-    <MenuItem Text="Logout" 
-          Clicked="OnLogoutMenuItemClicked" />
+    <FlyoutItem Title="Logout" Route="Logout" Icon="dotnet_bot.png">
+        <ShellContent ContentTemplate="{DataTemplate local:Views.WelcomePage}" />
+    </FlyoutItem>
+
 </Shell>

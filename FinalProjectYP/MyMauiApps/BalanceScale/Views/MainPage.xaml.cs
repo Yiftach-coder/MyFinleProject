@@ -1,4 +1,5 @@
-﻿using BalanceScale.services;
+﻿
+using BalanceScale.services;
 using BalanceScale.ViewModels;
 
 namespace BalanceScale.Views
@@ -8,14 +9,12 @@ namespace BalanceScale.Views
         public MainPage() : this(new MainViewModel(new SQLiteDatabaseService()))
         {
         }
+
         public MainPage(MainViewModel viewModel)
         {
             InitializeComponent();
             BindingContext = viewModel;
         }
-
-        
-
 
     }
 }

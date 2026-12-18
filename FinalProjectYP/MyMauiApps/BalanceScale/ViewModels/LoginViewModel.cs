@@ -10,7 +10,7 @@ namespace BalanceScale.ViewModels
         private readonly IDatabaseService _databaseService;
         private string _username = string.Empty;
         private string _password = string.Empty;
-
+        
         public string Username
         {
             get => _username;
@@ -41,6 +41,7 @@ namespace BalanceScale.ViewModels
 
         public ICommand LoginCommand { get; }
         public ICommand NavigateToRegisterCommand { get; }
+        
 
         public LoginViewModel(IDatabaseService databaseService)
         {
@@ -51,6 +52,7 @@ namespace BalanceScale.ViewModels
 
             LoginCommand = new Command(async () => await OnLoginAsync(), CanLogin);
             NavigateToRegisterCommand = new Command(async () => await OnNavigateToRegisterAsync());
+            
         }
 
         private bool CanLogin()
@@ -95,5 +97,6 @@ namespace BalanceScale.ViewModels
         {
             await Shell.Current.GoToAsync("RegisterPage");
         }
+        
     }
 }
