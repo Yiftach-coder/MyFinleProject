@@ -41,7 +41,6 @@ namespace BalanceScale.ViewModels
 
         public ICommand LoginCommand { get; }
         public ICommand NavigateToRegisterCommand { get; }
-        
 
         public LoginViewModel(IDatabaseService databaseService)
         {

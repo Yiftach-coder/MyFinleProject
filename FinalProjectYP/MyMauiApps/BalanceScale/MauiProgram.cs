@@ -22,11 +22,11 @@ namespace BalanceScale
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
             builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
-            builder.Services.AddSingleton<MainViewModel>();
-            builder.Services.AddSingleton<MainPage>();
-#endif
+
+            builder.Services.AddTransient<MainViewModel>();
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddSingleton<AppShell>();
 
             return builder.Build();
         }

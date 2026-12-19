@@ -11,7 +11,7 @@ namespace BalanceScale.ViewModels
         private string _password = string.Empty;
         private string _confirmPassword = string.Empty;
         private string _username = string.Empty;
-        private string _email = string.Empty;
+        
         public ICommand SaveCommand { get; }
         public ICommand CancelCommand { get; }
 
@@ -58,20 +58,6 @@ namespace BalanceScale.ViewModels
             }
         }
 
-        public string Email
-        {
-            get => _email;
-            set
-            {
-                if (_email != value)
-                {
-                    _email = value;
-                    OnPropertyChanged();
-                    ((Command)SaveCommand).ChangeCanExecute();
-                }
-            }
-        }
-
         public bool IsPasswordMatch => !string.IsNullOrEmpty(Password) && Password == ConfirmPassword;
 
         public UpdateUserDetailViewModel(IDatabaseService databaseService)
@@ -90,7 +76,6 @@ namespace BalanceScale.ViewModels
             if (AppSession.CurrentUser != null)
             {
                 Username = AppSession.CurrentUser.Username;
-                Email = AppSession.CurrentUser.Email;
                 Password = AppSession.CurrentUser.Password;
                 
             }
@@ -99,7 +84,6 @@ namespace BalanceScale.ViewModels
         private bool CanSave()
         {
             return !string.IsNullOrWhiteSpace(Username) &&
-                   !string.IsNullOrWhiteSpace(Email) &&
                    !string.IsNullOrWhiteSpace(Password) &&
                    Password == ConfirmPassword;
         }
@@ -122,17 +106,6 @@ namespace BalanceScale.ViewModels
                 return;
             }
 
-            if (!System.Net.Mail.MailAddress.TryCreate(
-                    Email.Trim(), out _))
-            {
-                await ShowAlertAsync(
-                    "Invalid Email",
-                    "Please enter a valid email address.",
-                    "OK");
-
-                return;
-            }
-
             IsLoading = true;
 
             try
@@ -141,7 +114,6 @@ namespace BalanceScale.ViewModels
                 {
                     Id = currentUser.Id,
                     Username = Username.Trim(),
-                    Email = Email.Trim(),
                     Password = Password.Trim(),
                     Role = currentUser.Role
                 };

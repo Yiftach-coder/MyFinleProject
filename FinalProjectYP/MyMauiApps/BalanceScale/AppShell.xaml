@@ -32,4 +32,15 @@
 
     <MenuItem Text="Logout" 
           Clicked="OnLogoutMenuItemClicked" />
+
+    <Shell.FlyoutFooter>
+        <ImageButton
+            Source="settingsbig.png"
+            WidthRequest="87"
+            HeightRequest="87"
+            HorizontalOptions="Start"
+            BackgroundColor="Transparent"
+            Clicked="OnSettingsClicked" />
+    </Shell.FlyoutFooter>
+
 </Shell>

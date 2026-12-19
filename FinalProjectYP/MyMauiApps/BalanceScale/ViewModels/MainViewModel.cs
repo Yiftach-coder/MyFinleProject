@@ -11,8 +11,6 @@ namespace BalanceScale.ViewModels
         private readonly IDatabaseService? _databaseService;
 
         public bool IsAdmin => AppSession.IsAdmin;
-
-        public ICommand UpdateUserDetailCommand { get; }
         public ICommand AdminCommand { get; }
         public ICommand HowToPlayCommand { get; }
         public ICommand PlayCommand { get; }
@@ -22,9 +20,6 @@ namespace BalanceScale.ViewModels
         {
             _databaseService = databaseService;
             Title = "BalanceScale";
-
-            UpdateUserDetailCommand = new Command(async () =>
-                await Shell.Current.GoToAsync("UpdateUserDetail"));
 
             AdminCommand = new Command(async () =>
                 await Shell.Current.GoToAsync("AdminPage"));

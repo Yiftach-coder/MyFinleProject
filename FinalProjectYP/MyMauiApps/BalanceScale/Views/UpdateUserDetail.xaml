@@ -47,15 +47,6 @@
                         Placeholder="Confirm new password"/>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="5">
-                <Label Text="Email"
-                       FontAttributes="Bold"/>
-
-                <Entry Text="{Binding Email}"
-                       Placeholder="Enter your email"
-                       Keyboard="Email"/>
-            </VerticalStackLayout>
-
             <ActivityIndicator IsRunning="{Binding IsLoading}"
                                IsVisible="{Binding IsLoading}"/>
 
