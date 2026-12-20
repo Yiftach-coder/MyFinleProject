@@ -3,53 +3,69 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.AdminPage"
              Title="Admin Panel"
-             FlowDirection="LeftToRight">
+             FlowDirection="LeftToRight"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <ScrollView Padding="20">
+    <ScrollView Padding="20"
+                BackgroundColor="{StaticResource AppBackground}">
+
         <VerticalStackLayout Spacing="15">
 
             <Label Text="User Management"
                    FontSize="26"
                    FontAttributes="Bold"
-                   HorizontalOptions="Center"/>
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Gold}"/>
 
             <Label Text="View users, change their roles, or delete accounts."
                    FontSize="14"
-                   HorizontalTextAlignment="Center"/>
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Ivory}"/>
 
             <ActivityIndicator IsRunning="{Binding IsLoading}"
-                               IsVisible="{Binding IsLoading}"/>
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource Gold}"/>
 
             <CollectionView ItemsSource="{Binding Users}"
-                            SelectionMode="None">
+                            SelectionMode="None"
+                            BackgroundColor="{StaticResource AppBackground}">
 
                 <CollectionView.EmptyView>
                     <Label Text="No users found."
                            HorizontalOptions="Center"
-                           Padding="20"/>
+                           Padding="20"
+                           TextColor="{StaticResource Ivory}"/>
                 </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
+
                         <Frame Padding="15"
                                Margin="0,5"
-                               BorderColor="Gray"
+                               BorderColor="{StaticResource Gray600}"
+                               BackgroundColor="{StaticResource CardBackground}"
                                CornerRadius="10">
 
                             <VerticalStackLayout Spacing="10">
 
                                 <Label Text="{Binding Username}"
                                        FontSize="18"
-                                       FontAttributes="Bold"/>
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gold}"/>
 
                                 <Label Text="{Binding Email}"
-                                       FontSize="14"/>
+                                       FontSize="14"
+                                       TextColor="{StaticResource Ivory}"/>
 
                                 <Label Text="User Role"
-                                       FontAttributes="Bold"/>
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Ivory}"/>
 
                                 <Picker Title="Select Role"
-                                        SelectedItem="{Binding Role, Mode=TwoWay}">
+                                        SelectedItem="{Binding Role, Mode=TwoWay}"
+                                        TextColor="{StaticResource Ivory}"
+                                        TitleColor="{StaticResource Gray400}"
+                                        BackgroundColor="{StaticResource CardBackground}">
                                     <Picker.ItemsSource>
                                         <x:Array Type="{x:Type x:String}">
                                             <x:String>Player</x:String>
@@ -63,13 +79,14 @@
                                         CommandParameter="{Binding .}"/>
 
                                 <Button Text="Delete User"
-                                        BackgroundColor="IndianRed"
-                                        TextColor="White"
+                                        BackgroundColor="{StaticResource Danger}"
+                                        TextColor="{StaticResource Ivory}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteUserCommand}"
                                         CommandParameter="{Binding .}"/>
 
                             </VerticalStackLayout>
                         </Frame>
+
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
 

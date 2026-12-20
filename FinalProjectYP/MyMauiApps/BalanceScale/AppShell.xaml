@@ -6,8 +6,32 @@
     xmlns:local="clr-namespace:BalanceScale"
     Title="BalanceScale"
     FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#101820"
     FlowDirection="LeftToRight">
 
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid
+                Padding="15,12"
+                ColumnDefinitions="40,*"
+                BackgroundColor="#101820">
+
+                <Image
+                    Source="{Binding FlyoutIcon}"
+                    WidthRequest="24"
+                    HeightRequest="24"
+                    VerticalOptions="Center" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding Title}"
+                    TextColor="#F4F1E8"
+                    FontSize="16"
+                    VerticalOptions="Center" />
+
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
 
     <ShellContent
         ContentTemplate="{DataTemplate local:Views.WelcomePage}"
@@ -15,27 +39,37 @@
         Shell.FlyoutItemIsVisible="False"
         Shell.FlyoutBehavior="Disabled" />
 
-    <FlyoutItem Title="Menu" Route="MainPage" Icon="dotnet_bot.png">
-        <ShellContent ContentTemplate="{DataTemplate local:Views.MainPage}" />
-    </FlyoutItem>
-
-    <FlyoutItem x:Name="AdminFlyoutItem" Title="Admin" Route="AdminPage" Icon="dotnet_bot.png">
-        <ShellContent ContentTemplate="{DataTemplate local:Views.AdminPage}" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="About" Icon="dotnet_bot.png">
+    <FlyoutItem Title="Menu"
+                Route="MainPage"
+                Icon="home.png">
         <ShellContent
-                Title="About"
-                ContentTemplate="{DataTemplate local:Views.About}"
-                Route="AboutPage" />
+            ContentTemplate="{DataTemplate local:Views.MainPage}" />
     </FlyoutItem>
 
-    <MenuItem Text="Logout" 
-          Clicked="OnLogoutMenuItemClicked" />
+    <FlyoutItem x:Name="AdminFlyoutItem"
+                Title="Admin"
+                Route="AdminPage"
+                Icon="admin.png">
+        <ShellContent
+            ContentTemplate="{DataTemplate local:Views.AdminPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="About"
+                Icon="info.png">
+        <ShellContent
+            Title="About"
+            ContentTemplate="{DataTemplate local:Views.About}"
+            Route="AboutPage" />
+    </FlyoutItem>
+
+    <MenuItem
+        IconImageSource="logout.png"
+        Text="Logout"
+        Clicked="OnLogoutMenuItemClicked" />
 
     <Shell.FlyoutFooter>
         <ImageButton
-            Source="settingsbig.png"
+            Source="settingssmall.png"
             WidthRequest="87"
             HeightRequest="87"
             HorizontalOptions="Start"

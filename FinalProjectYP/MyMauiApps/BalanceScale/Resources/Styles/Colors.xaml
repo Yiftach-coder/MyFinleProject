@@ -1,31 +1,37 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
-<ResourceDictionary 
+<ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+    <!-- BalanceScale LCD Color Palette -->
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <Color x:Key="Primary">#C7D7A5</Color>
+    <Color x:Key="PrimaryDark">#A9BE83</Color>
+    <Color x:Key="PrimaryDarkText">#20251D</Color>
 
-    <Color x:Key="White">White</Color>
-    <Color x:Key="Black">Black</Color>
-    <Color x:Key="Magenta">#D600AA</Color>
-    <Color x:Key="MidnightBlue">#190649</Color>
-    <Color x:Key="OffBlack">#1f1f1f</Color>
+    <Color x:Key="Secondary">#202420</Color>
+    <Color x:Key="SecondaryDarkText">#C7D7A5</Color>
 
-    <Color x:Key="Gray100">#E1E1E1</Color>
-    <Color x:Key="Gray200">#C8C8C8</Color>
-    <Color x:Key="Gray300">#ACACAC</Color>
-    <Color x:Key="Gray400">#919191</Color>
-    <Color x:Key="Gray500">#6E6E6E</Color>
-    <Color x:Key="Gray600">#404040</Color>
-    <Color x:Key="Gray900">#212121</Color>
-    <Color x:Key="Gray950">#141414</Color>
+    <Color x:Key="Tertiary">#A9BE83</Color>
+
+    <Color x:Key="White">#D8DDD1</Color>
+    <Color x:Key="Black">#080A08</Color>
+    <Color x:Key="Magenta">#A9BE83</Color>
+    <Color x:Key="MidnightBlue">#080A08</Color>
+    <Color x:Key="OffBlack">#202420</Color>
+
+    <!-- Gray shades -->
+
+    <Color x:Key="Gray100">#D8DDD1</Color>
+    <Color x:Key="Gray200">#C7D7A5</Color>
+    <Color x:Key="Gray300">#A9BE83</Color>
+    <Color x:Key="Gray400">#858F78</Color>
+    <Color x:Key="Gray500">#626B5B</Color>
+    <Color x:Key="Gray600">#454B43</Color>
+    <Color x:Key="Gray900">#202420</Color>
+    <Color x:Key="Gray950">#080A08</Color>
+
+    <!-- Brushes -->
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
@@ -41,4 +47,19 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- BalanceScale specific colors -->
+
+    <Color x:Key="AppBackground">#080A08</Color>
+    <Color x:Key="CardBackground">#202420</Color>
+    <Color x:Key="Gold">#C7D7A5</Color>
+    <Color x:Key="Ivory">#D8DDD1</Color>
+    <Color x:Key="Danger">#A94D45</Color>
+
+    <!-- LCD specific colors -->
+
+    <Color x:Key="LCDBackground">#C7D7A5</Color>
+    <Color x:Key="LCDText">#20251D</Color>
+    <Color x:Key="LCDBorder">#858F78</Color>
+
 </ResourceDictionary>
