@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:BalanceScale"
     Title="BalanceScale"
     FlyoutBehavior="Flyout"
-    FlyoutBackgroundColor="#101820"
+    FlyoutBackgroundColor="#080A08"
     FlowDirection="LeftToRight">
 
     <Shell.ItemTemplate>
@@ -14,7 +14,7 @@
             <Grid
                 Padding="15,12"
                 ColumnDefinitions="40,*"
-                BackgroundColor="#101820">
+                BackgroundColor="#080A08">
 
                 <Image
                     Source="{Binding FlyoutIcon}"
@@ -25,7 +25,7 @@
                 <Label
                     Grid.Column="1"
                     Text="{Binding Title}"
-                    TextColor="#F4F1E8"
+                    TextColor="#D8DDD1"
                     FontSize="16"
                     VerticalOptions="Center" />
 
@@ -33,47 +33,62 @@
         </DataTemplate>
     </Shell.ItemTemplate>
 
+    <FlyoutItem
+        Title="Menu"
+        Route="MainPage"
+        Icon="home.png">
+
+        <ShellContent
+            ContentTemplate="{DataTemplate local:Views.MainPage}" />
+
+    </FlyoutItem>
+    
+
+    <FlyoutItem
+        x:Name="AdminFlyoutItem"
+        Title="Admin"
+        Route="AdminPage"
+        Icon="admin.png"
+        IsVisible="False">
+
+        <ShellContent
+            ContentTemplate="{DataTemplate local:Views.AdminPage}" />
+
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="About"
+        Icon="info.png">
+
+        <ShellContent
+            Title="About"
+            ContentTemplate="{DataTemplate local:Views.About}"
+            Route="AboutPage" />
+
+    </FlyoutItem>
+
     <ShellContent
         ContentTemplate="{DataTemplate local:Views.WelcomePage}"
         Route="WelcomePage"
         Shell.FlyoutItemIsVisible="False"
         Shell.FlyoutBehavior="Disabled" />
-
-    <FlyoutItem Title="Menu"
-                Route="MainPage"
-                Icon="home.png">
-        <ShellContent
-            ContentTemplate="{DataTemplate local:Views.MainPage}" />
-    </FlyoutItem>
-
-    <FlyoutItem x:Name="AdminFlyoutItem"
-                Title="Admin"
-                Route="AdminPage"
-                Icon="admin.png">
-        <ShellContent
-            ContentTemplate="{DataTemplate local:Views.AdminPage}" />
-    </FlyoutItem>
-
-    <FlyoutItem Title="About"
-                Icon="info.png">
-        <ShellContent
-            Title="About"
-            ContentTemplate="{DataTemplate local:Views.About}"
-            Route="AboutPage" />
-    </FlyoutItem>
-
     <MenuItem
-        IconImageSource="logout.png"
-        Text="Logout"
-        Clicked="OnLogoutMenuItemClicked" />
+        x:Name="AccountMenuItem"
+        Text="Register / Log In"
+        IconImageSource="login.png"
+        Clicked="OnAccountMenuItemClicked" />
 
     <Shell.FlyoutFooter>
-        <ImageButton
-            Source="settingssmall.png"
-            WidthRequest="87"
-            HeightRequest="87"
+        <Button
+            Text="Settings"
+            ImageSource="settingssmall.png"
+            ContentLayout="Left,10"
+            FontSize="14"
+            WidthRequest="150"
+            HeightRequest="48"
             HorizontalOptions="Start"
             BackgroundColor="Transparent"
+            TextColor="#D8DDD1"
             Clicked="OnSettingsClicked" />
     </Shell.FlyoutFooter>
 

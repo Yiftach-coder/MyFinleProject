@@ -2,7 +2,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:ViewModels"
-             xmlns:models="clr-namespace:Models"
              x:Class="BalanceScale.Views.WelcomePage"
              x:DataType="vm:WelcomeViewModel"
              Title="Welcome"
@@ -11,46 +10,36 @@
     <Grid Padding="20">
         <Border StrokeShape="RoundRectangle 12"
                 StrokeThickness="1"
-                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}"
-                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                Stroke="{StaticResource LCDBorder}"
+                BackgroundColor="{StaticResource CardBackground}"
                 VerticalOptions="Center"
                 HorizontalOptions="Center"
                 MaximumWidthRequest="400"
                 Padding="30">
-            <Border.Shadow>
-                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1" />
-            </Border.Shadow>
 
-            <VerticalStackLayout Spacing="25" HorizontalOptions="Fill">
+            <VerticalStackLayout Spacing="20">
 
-                <!-- תמונת הבוט המובנית של MAUI כאלמנט עיצובי -->
                 <Image Source="dotnet_bot.png"
-                       HeightRequest="140"
-                       HorizontalOptions="Center"
-                       Margin="0,0,0,10"/>
+                       HeightRequest="120"
+                       HorizontalOptions="Center" />
 
                 <Label Text="BalanceScale"
                        FontSize="26"
                        FontAttributes="Bold"
                        HorizontalTextAlignment="Center"
-                       TextColor="{StaticResource Primary}"/>
+                       TextColor="{StaticResource Primary}" />
 
                 <Label Text="Please select one of the following options to continue"
                        FontSize="14"
                        HorizontalTextAlignment="Center"
-                       TextColor="{StaticResource Gray500}"/>
+                       TextColor="{StaticResource Ivory}" />
 
-                <!-- כפתור כניסה למערכת המפעיל את אירוע הלחיצה בקוד ביהיינד -->
-                <!--Clicked="OnLoginClicked"-->
                 <Button Text="Login"
-                       
-                    Clicked="OnLoginClicked"
+                        Clicked="OnLoginClicked"
                         FontAttributes="Bold"
                         CornerRadius="8"
-                        HeightRequest="48"
-                        Margin="0,10,0,0" />
+                        HeightRequest="48" />
 
-                <!-- כפתור הרשמה למערכת המפעיל את אירוע הלחיצה בקוד ביהיינד -->
                 <Button Text="Create new account"
                         Command="{Binding NavigateToRegisterCommand}"
                         FontAttributes="Bold"
@@ -60,6 +49,14 @@
                         TextColor="{StaticResource Primary}"
                         BorderColor="{StaticResource Primary}"
                         BorderWidth="1" />
+
+                <Button Text="Continue as Guest"
+                        Clicked="OnGuestClicked"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="{StaticResource Ivory}" />
 
             </VerticalStackLayout>
         </Border>

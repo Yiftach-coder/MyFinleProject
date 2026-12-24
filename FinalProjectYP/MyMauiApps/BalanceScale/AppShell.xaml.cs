@@ -1,6 +1,8 @@
-﻿using BalanceScale.Views;
+﻿
+using BalanceScale.Views;
 using Models;
 using Microsoft.Extensions.DependencyInjection;
+
 namespace BalanceScale
 {
     public partial class AppShell : Shell
@@ -34,30 +36,64 @@ namespace BalanceScale
 
             mainShellContent.Content = mainPage;
 
-            UpdateAdminVisibility();
+            UpdateMenuVisibility();
 
-            Navigated += (sender, args) => UpdateAdminVisibility();
+            Navigated += (sender, args) => UpdateMenuVisibility();
         }
 
-        private void UpdateAdminVisibility()
+        private void UpdateMenuVisibility()
         {
+            bool isGuest = AppSession.IsGuest;
+
+            if (isGuest)
+            {
+                AccountMenuItem.Text = "Register / Log In";
+                AccountMenuItem.IconImageSource = "login.png";
+            }
+            else
+            {
+                AccountMenuItem.Text = "Logout";
+                AccountMenuItem.IconImageSource = "logout.png";
+            }
+
             AdminFlyoutItem.IsVisible = AppSession.IsAdmin;
+        }
+        private async void OnAccountMenuItemClicked(object sender, EventArgs e)
+        {
+            FlyoutIsPresented = false;
+
+            if (AppSession.IsGuest)
+            {
+                await GoToAsync("//WelcomePage");
+                return;
+            }
+
+            AppSession.CurrentUser = null;
+
+            UpdateMenuVisibility();
+
+            await GoToAsync("//MainPage");
+        }
+        private async void OnGuestAuthMenuItemClicked(object sender, EventArgs e)
+        {
+            FlyoutIsPresented = false;
+            await GoToAsync("//WelcomePage");
         }
 
         private async void OnLogoutMenuItemClicked(object sender, EventArgs e)
         {
-            // 1. איפוס המשתמש המחובר בסשן הגלובלי
             AppSession.CurrentUser = null;
 
-            // 2. סגירת התפריט וניווט חזרה למסך השער
-            Shell.Current.FlyoutIsPresented = false;
-            await Shell.Current.GoToAsync("//WelcomePage");
+            UpdateMenuVisibility();
+
+            FlyoutIsPresented = false;
+            await GoToAsync("//MainPage");
         }
 
         private async void OnSettingsClicked(object sender, EventArgs e)
         {
-            Shell.Current.FlyoutIsPresented = false;
-            await Shell.Current.GoToAsync("SettingsPage");
+            FlyoutIsPresented = false;
+            await GoToAsync("SettingsPage");
         }
     }
 }
