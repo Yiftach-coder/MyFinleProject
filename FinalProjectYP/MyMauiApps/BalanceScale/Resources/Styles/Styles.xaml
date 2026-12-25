@@ -1,25 +1,19 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
-<ResourceDictionary 
+<ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-
-
+    <!-- Activity indicators -->
     <Style TargetType="ActivityIndicator">
         <Setter Property="Color" Value="{StaticResource Primary}" />
     </Style>
-
-
-
 
     <Style TargetType="IndicatorView">
         <Setter Property="IndicatorColor" Value="{StaticResource Gray500}" />
         <Setter Property="SelectedIndicatorColor" Value="{StaticResource Primary}" />
     </Style>
 
-
-
-
+    <!-- Containers -->
     <Style TargetType="Border">
         <Setter Property="Stroke" Value="{StaticResource Gray600}" />
         <Setter Property="StrokeThickness" Value="1" />
@@ -27,19 +21,14 @@
         <Setter Property="Padding" Value="12" />
     </Style>
 
-
-
-
     <Style TargetType="BoxView">
         <Setter Property="Color" Value="{StaticResource Gray600}" />
     </Style>
 
-
-
-
+    <!-- Buttons -->
     <Style TargetType="Button">
-        <Setter Property="TextColor" Value="{StaticResource LCDText}" />
-        <Setter Property="BackgroundColor" Value="{StaticResource LCDBackground}" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryDarkText}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontAttributes" Value="Bold" />
@@ -62,9 +51,7 @@
         </Setter>
     </Style>
 
-
-
-
+    <!-- CheckBox -->
     <Style TargetType="CheckBox">
         <Setter Property="Color" Value="{StaticResource Primary}" />
         <Setter Property="MinimumHeightRequest" Value="44" />
@@ -83,8 +70,7 @@
         </Setter>
     </Style>
 
-
-
+    <!-- DatePicker -->
     <Style TargetType="DatePicker">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
@@ -92,9 +78,7 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-
-
-
+    <!-- Editor -->
     <Style TargetType="Editor">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
@@ -103,10 +87,7 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-
-
-
-
+    <!-- Entry -->
     <Style TargetType="Entry">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
@@ -117,15 +98,14 @@
         <Setter Property="MinimumHeightRequest" Value="48" />
     </Style>
 
-
-
+    <!-- ImageButton -->
     <Style TargetType="ImageButton">
         <Setter Property="Opacity" Value="1" />
-        <Setter Property="BorderColor" Value="Transparent"/>
-        <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="0"/>
-        <Setter Property="MinimumHeightRequest" Value="44"/>
-        <Setter Property="MinimumWidthRequest" Value="44"/>
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="MinimumWidthRequest" Value="44" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
@@ -141,17 +121,13 @@
         </Setter>
     </Style>
 
-
-
+    <!-- Labels -->
     <Style TargetType="Label">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="FontFamily" Value="OpenSansRegular" />
         <Setter Property="FontSize" Value="14" />
     </Style>
-
-
-
 
     <Style TargetType="Label" x:Key="Headline">
         <Setter Property="TextColor" Value="{StaticResource Primary}" />
@@ -161,8 +137,6 @@
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
-
-
     <Style TargetType="Label" x:Key="SubHeadline">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="FontSize" Value="24" />
@@ -171,9 +145,7 @@
         <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
-
-
-
+    <!-- Picker -->
     <Style TargetType="Picker">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="TitleColor" Value="{StaticResource Gray400}" />
@@ -183,18 +155,13 @@
         <Setter Property="MinimumHeightRequest" Value="48" />
     </Style>
 
-
-
-
+    <!-- ProgressBar -->
     <Style TargetType="ProgressBar">
         <Setter Property="ProgressColor" Value="{StaticResource Primary}" />
         <Setter Property="BackgroundColor" Value="{StaticResource Gray600}" />
     </Style>
 
-
-
-
-
+    <!-- RadioButton -->
     <Style TargetType="RadioButton">
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
@@ -216,15 +183,12 @@
         </Setter>
     </Style>
 
-
-
-
+    <!-- RefreshView -->
     <Style TargetType="RefreshView">
         <Setter Property="RefreshColor" Value="{StaticResource Primary}" />
     </Style>
 
-
-
+    <!-- SearchBar -->
     <Style TargetType="SearchBar">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
@@ -236,8 +200,7 @@
         <Setter Property="MinimumWidthRequest" Value="44" />
     </Style>
 
-
-
+    <!-- SearchHandler -->
     <Style TargetType="SearchHandler">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource Gray400}" />
@@ -246,37 +209,33 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-
+    <!-- Shadow -->
     <Style TargetType="Shadow">
         <Setter Property="Radius" Value="15" />
-        <Setter Property="Opacity" Value="0.5" />
-        <Setter Property="Brush" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource White}}" />
-        <Setter Property="Offset" Value="10,10" />
+        <Setter Property="Opacity" Value="0.35" />
+        <Setter Property="Brush" Value="{StaticResource BlackBrush}" />
+        <Setter Property="Offset" Value="5,5" />
     </Style>
 
-
+    <!-- Slider -->
     <Style TargetType="Slider">
         <Setter Property="MinimumTrackColor" Value="{StaticResource Primary}" />
         <Setter Property="MaximumTrackColor" Value="{StaticResource Gray600}" />
         <Setter Property="ThumbColor" Value="{StaticResource PrimaryDark}" />
     </Style>
 
-
-
+    <!-- SwipeItem -->
     <Style TargetType="SwipeItem">
         <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
     </Style>
 
-
-
+    <!-- Switch -->
     <Style TargetType="Switch">
         <Setter Property="OnColor" Value="{StaticResource Primary}" />
         <Setter Property="ThumbColor" Value="{StaticResource White}" />
     </Style>
 
-
-
-
+    <!-- TimePicker -->
     <Style TargetType="TimePicker">
         <Setter Property="TextColor" Value="{StaticResource Ivory}" />
         <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
@@ -284,71 +243,38 @@
         <Setter Property="FontSize" Value="14" />
     </Style>
 
-
-
-    <!--
-    <Style TargetType="TitleBar">
-        <Setter Property="MinimumHeightRequest" Value="32"/>
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="TitleActiveStates">
-                    <VisualState x:Name="TitleBarTitleActive">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="Transparent" />
-                            <Setter Property="ForegroundColor" Value="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="TitleBarTitleInactive">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Black}}" />
-                            <Setter Property="ForegroundColor" Value="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray500}}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
-    </Style>
-    -->
-
-
-
+    <!-- ContentPage -->
     <Style TargetType="ContentPage">
-        <Setter Property="BackgroundColor" Value="{StaticResource AppBackground}" />
+        <Setter Property="BackgroundColor"
+            Value="{StaticResource AppBackground}" />
     </Style>
-
-
-
-
+    <!-- Shell -->
     <Style TargetType="Shell">
         <Setter Property="Shell.BackgroundColor" Value="{StaticResource AppBackground}" />
         <Setter Property="Shell.ForegroundColor" Value="{StaticResource Ivory}" />
-        <Setter Property="Shell.TitleColor" Value="{StaticResource Gold}" />
+        <Setter Property="Shell.TitleColor" Value="{StaticResource Ivory}" />
         <Setter Property="Shell.DisabledColor" Value="{StaticResource Gray500}" />
         <Setter Property="Shell.UnselectedColor" Value="{StaticResource Gray300}" />
         <Setter Property="Shell.NavBarHasShadow" Value="False" />
         <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource CardBackground}" />
-        <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource Gold}" />
+        <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource Primary}" />
         <Setter Property="Shell.TabBarUnselectedColor" Value="{StaticResource Gray400}" />
         <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource Ivory}" />
     </Style>
 
-
-
-
+    <!-- NavigationPage -->
     <Style TargetType="NavigationPage">
         <Setter Property="BarBackgroundColor" Value="{StaticResource AppBackground}" />
         <Setter Property="BarTextColor" Value="{StaticResource Ivory}" />
         <Setter Property="IconColor" Value="{StaticResource Primary}" />
     </Style>
 
-
-
+    <!-- TabbedPage -->
     <Style TargetType="TabbedPage">
         <Setter Property="BarBackgroundColor" Value="{StaticResource AppBackground}" />
-        <Setter Property="BarTextColor" Value="{StaticResource Primary}" />
+        <Setter Property="BarTextColor" Value="{StaticResource Ivory}" />
         <Setter Property="UnselectedTabColor" Value="{StaticResource Gray500}" />
         <Setter Property="SelectedTabColor" Value="{StaticResource Primary}" />
     </Style>
-
 
 </ResourceDictionary>

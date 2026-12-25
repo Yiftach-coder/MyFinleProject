@@ -2,66 +2,69 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.About"
-             Title="About">
+             Title="About"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="20">
+    <ScrollView BackgroundColor="{StaticResource AppBackground}">
+        <VerticalStackLayout Padding="25"
+                             Spacing="20"
+                             BackgroundColor="{StaticResource AppBackground}">
 
-            <Label
-                Text="BalanceScale"
-                FontSize="32"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                Margin="0,15,0,10" />
+            <Label Text="BalanceScale"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center"
+                   Margin="0,15,0,10" />
 
-            <Label
-                Text="About the Game"
-                FontSize="22"
-                FontAttributes="Bold" />
+            <Label Text="About the Game"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="BalanceScale is a strategy game where players compete by choosing numbers between 0 and 100. The goal is to choose the number closest to a target calculated from the average of all players' choices."
-                FontSize="16" />
+            <Label Text="BalanceScale is a strategy game where players compete by choosing numbers between 0 and 100. The goal is to choose the number closest to a target calculated from the average of all players' choices."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="Game Features"
-                FontSize="22"
-                FontAttributes="Bold" />
+            <Label Text="Game Features"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="• Play against computer-controlled bots.&#10;&#10;• Compete with other players online.&#10;&#10;• Progress through multiple rounds.&#10;&#10;• Experience three special rules that are introduced as players get eliminated.&#10;&#10;• Try to survive until the end and become the winner."
-                FontSize="16" />
+            <Label Text="• Play against computer-controlled bots.&#10;&#10;• Compete with other players online.&#10;&#10;• Progress through multiple rounds.&#10;&#10;• Experience three special rules that are introduced as players get eliminated.&#10;&#10;• Try to survive until the end and become the winner."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="The Goal"
-                FontSize="22"
-                FontAttributes="Bold" />
+            <Label Text="The Goal"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="Think strategically, predict your opponents' choices, and adapt to the changing rules. Every decision can affect your chances of winning."
-                FontSize="16" />
+            <Label Text="Think strategically, predict your opponents' choices, and adapt to the changing rules. Every decision can affect your chances of winning."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="Application Information"
-                FontSize="22"
-                FontAttributes="Bold" />
+            <Label Text="Application Information"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="Application: BalanceScale&#10;Version: 1.0"
-                FontSize="16" />
+            <Label Text="Application: BalanceScale&#10;Version: 1.0"
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="Thank you for playing BalanceScale!"
-                FontSize="18"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                Margin="0,15,0,20" />
+            <Label Text="Thank you for playing BalanceScale!"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center"
+                   Margin="0,15,0,20" />
 
         </VerticalStackLayout>
     </ScrollView>

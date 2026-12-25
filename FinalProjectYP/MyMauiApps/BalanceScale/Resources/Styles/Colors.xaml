@@ -3,63 +3,58 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- BalanceScale LCD Color Palette -->
+    <!-- Main theme -->
+    <Color x:Key="Primary">#D6AD62</Color>
+    <Color x:Key="PrimaryDark">#A87935</Color>
+    <Color x:Key="PrimaryDarkText">#21170F</Color>
 
-    <Color x:Key="Primary">#C7D7A5</Color>
-    <Color x:Key="PrimaryDark">#A9BE83</Color>
-    <Color x:Key="PrimaryDarkText">#20251D</Color>
+    <Color x:Key="Secondary">#302319</Color>
+    <Color x:Key="SecondaryDarkText">#F4EBDD</Color>
+    <Color x:Key="Tertiary">#B88B4A</Color>
 
-    <Color x:Key="Secondary">#202420</Color>
-    <Color x:Key="SecondaryDarkText">#C7D7A5</Color>
+    <!-- Standard colors -->
+    <Color x:Key="White">#F4EBDD</Color>
+    <Color x:Key="Black">#100C09</Color>
+    <Color x:Key="Magenta">#B88B4A</Color>
+    <Color x:Key="MidnightBlue">#17120F</Color>
+    <Color x:Key="OffBlack">#211912</Color>
 
-    <Color x:Key="Tertiary">#A9BE83</Color>
-
-    <Color x:Key="White">#D8DDD1</Color>
-    <Color x:Key="Black">#080A08</Color>
-    <Color x:Key="Magenta">#A9BE83</Color>
-    <Color x:Key="MidnightBlue">#080A08</Color>
-    <Color x:Key="OffBlack">#202420</Color>
-
-    <!-- Gray shades -->
-
-    <Color x:Key="Gray100">#D8DDD1</Color>
-    <Color x:Key="Gray200">#C7D7A5</Color>
-    <Color x:Key="Gray300">#A9BE83</Color>
-    <Color x:Key="Gray400">#858F78</Color>
-    <Color x:Key="Gray500">#626B5B</Color>
-    <Color x:Key="Gray600">#454B43</Color>
-    <Color x:Key="Gray900">#202420</Color>
-    <Color x:Key="Gray950">#080A08</Color>
+    <!-- Warm gray and brown shades -->
+    <Color x:Key="Gray100">#F4EBDD</Color>
+    <Color x:Key="Gray200">#D9CBB7</Color>
+    <Color x:Key="Gray300">#BBAA94</Color>
+    <Color x:Key="Gray400">#95816B</Color>
+    <Color x:Key="Gray500">#705D49</Color>
+    <Color x:Key="Gray600">#594535</Color>
+    <Color x:Key="Gray900">#302319</Color>
+    <Color x:Key="Gray950">#17120F</Color>
 
     <!-- Brushes -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}" />
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}" />
 
-    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
-    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
-    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
-    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
-    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}" />
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}" />
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}" />
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}" />
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}" />
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}" />
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}" />
 
-    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
-    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
-    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
-    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
-    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
-    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
-    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
-    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+    <!-- BalanceScale colors -->
+    <Color x:Key="AppBackground">#17120F</Color>
+    <Color x:Key="CardBackground">#302319</Color>
+    <Color x:Key="Gold">#D6AD62</Color>
+    <Color x:Key="Ivory">#F4EBDD</Color>
+    <Color x:Key="Danger">#C45C52</Color>
 
-    <!-- BalanceScale specific colors -->
-
-    <Color x:Key="AppBackground">#080A08</Color>
-    <Color x:Key="CardBackground">#202420</Color>
-    <Color x:Key="Gold">#C7D7A5</Color>
-    <Color x:Key="Ivory">#D8DDD1</Color>
-    <Color x:Key="Danger">#A94D45</Color>
-
-    <!-- LCD specific colors -->
-
-    <Color x:Key="LCDBackground">#C7D7A5</Color>
-    <Color x:Key="LCDText">#20251D</Color>
-    <Color x:Key="LCDBorder">#858F78</Color>
+    <!-- Game display colors -->
+    <Color x:Key="LCDBackground">#302319</Color>
+    <Color x:Key="LCDText">#F4EBDD</Color>
+    <Color x:Key="LCDBorder">#A87935</Color>
 
 </ResourceDictionary>

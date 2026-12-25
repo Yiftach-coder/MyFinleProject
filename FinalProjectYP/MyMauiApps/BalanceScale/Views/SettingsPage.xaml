@@ -2,11 +2,27 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.SettingsPage"
-             Title="Settings">
-    <VerticalStackLayout>
-        
+             Title="Settings"
+             BackgroundColor="{StaticResource AppBackground}">
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center"
+        BackgroundColor="{StaticResource AppBackground}">
+
+        <Label
+            Text="Settings"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="{StaticResource Gold}"
+            HorizontalOptions="Center"
+            Margin="0,0,0,20" />
+
         <Button
             Text="Update User Details"
             Command="{Binding UpdateUserDetailCommand}" />
+
     </VerticalStackLayout>
+
 </ContentPage>

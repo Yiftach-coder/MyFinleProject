@@ -2,72 +2,100 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:ViewModels"
-             xmlns:models="clr-namespace:Models"            
+             xmlns:models="clr-namespace:Models"
              x:Class="BalanceScale.Views.RegisterPage"
              x:DataType="vm:RegisterViewModel"
              Title="{Binding Title}"
              FlowDirection="LeftToRight"
-             Shell.FlyoutBehavior="Disabled">
-    <!-- שורה זו תעלים את 3 הקווים מדף זה -->
+             Shell.FlyoutBehavior="Disabled"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <ScrollView Padding="20">
+    <ScrollView Padding="20"
+                BackgroundColor="{StaticResource AppBackground}">
+
         <Border StrokeShape="RoundRectangle 12"
                 StrokeThickness="1"
-                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}"
-                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                Stroke="{StaticResource LCDBorder}"
+                BackgroundColor="{StaticResource CardBackground}"
                 VerticalOptions="Center"
                 MaximumWidthRequest="400"
                 Padding="25"
                 Margin="0,20">
+
             <Border.Shadow>
-                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1" />
+                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.3" />
             </Border.Shadow>
 
             <VerticalStackLayout Spacing="15">
 
-                <Label Text="Create new account" 
-                       FontSize="22" 
-                       FontAttributes="Bold" 
-                       HorizontalTextAlignment="Center" 
+                <Label Text="Create new account"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gold}"
+                       HorizontalTextAlignment="Center"
                        Margin="0,0,0,15"/>
 
-                <!-- שם משתמש -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Username" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Username, Mode=TwoWay}" Placeholder="Choose a unique username..." HeightRequest="45" />
+                    <Label Text="Username"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding Username, Mode=TwoWay}"
+                           Placeholder="Choose a unique username..."
+                           HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- אימייל -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Email" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Email, Mode=TwoWay}" Placeholder="example@email.com" Keyboard="Email" HeightRequest="45" />
+                    <Label Text="Email"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding Email, Mode=TwoWay}"
+                           Placeholder="example@email.com"
+                           Keyboard="Email"
+                           HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- סיסמה -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Password, Mode=TwoWay}" IsPassword="True" Placeholder="Enter a secure password..." HeightRequest="45" />
+                    <Label Text="Password"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding Password, Mode=TwoWay}"
+                           IsPassword="True"
+                           Placeholder="Enter a secure password..."
+                           HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- אימות סיסמה -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Confirm Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding ConfirmPassword, Mode=TwoWay}" IsPassword="True" Placeholder="Confirm your password..." HeightRequest="45" />
+                    <Label Text="Confirm Password"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding ConfirmPassword, Mode=TwoWay}"
+                           IsPassword="True"
+                           Placeholder="Confirm your password..."
+                           HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- חיווי ירוק דינמי על תקינות סיסמאות המחובר ל-ViewModel -->
-                <Label Text="✓ Password is valid" 
-                       TextColor="Green" 
-                       FontSize="12" 
+                <Label Text="✓ Password is valid"
+                       TextColor="Green"
+                       FontSize="12"
                        FontAttributes="Bold"
                        HorizontalOptions="Center"
                        IsVisible="{Binding IsPasswordMatch}" />
 
-                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="{StaticResource Primary}" HeightRequest="30" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{StaticResource Gold}"
+                                   HeightRequest="30" />
 
-                <!-- כפתור רישום המחובר ל-ViewModel -->
-                <Button Text="Register and Create Account" 
-                        Command="{Binding RegisterCommand}" 
+                <Button Text="Register and Create Account"
+                        Command="{Binding RegisterCommand}"
                         FontAttributes="Bold"
                         CornerRadius="8"
                         HeightRequest="48"
@@ -77,6 +105,3 @@
         </Border>
     </ScrollView>
 </ContentPage>
-    
-    
- 

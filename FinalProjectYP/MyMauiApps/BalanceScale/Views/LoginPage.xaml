@@ -7,69 +7,75 @@
              x:DataType="vm:LoginViewModel"
              Title="{Binding Title}"
              FlowDirection="RightToLeft"
-             Shell.FlyoutBehavior="Disabled">
+             Shell.FlyoutBehavior="Disabled"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <Grid Padding="20">
+    <Grid Padding="20"
+          BackgroundColor="{StaticResource AppBackground}">
+
         <Border StrokeShape="RoundRectangle 12"
                 StrokeThickness="1"
-                Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}"
-                BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+                Stroke="{StaticResource LCDBorder}"
+                BackgroundColor="{StaticResource CardBackground}"
                 VerticalOptions="Center"
                 MaximumWidthRequest="400"
                 Padding="25">
+
             <Border.Shadow>
-                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.1" />
+                <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.3" />
             </Border.Shadow>
 
             <VerticalStackLayout Spacing="15">
 
-                <Label Text="Hello! We are happy that you are back" 
-                       FontSize="22" 
-                       FontAttributes="Bold" 
-                       HorizontalTextAlignment="Center" 
+                <Label Text="Hello! We are happy that you are back"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gold}"
+                       HorizontalTextAlignment="Center"
                        Margin="0,0,0,15"/>
 
-                <!-- קלט שם משתמש -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Username" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Username, Mode=TwoWay}" 
+                    <Label Text="Username"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding Username, Mode=TwoWay}"
                            Placeholder="Enter username"
                            HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- קלט סיסמה -->
                 <VerticalStackLayout Spacing="5">
-                    <Label Text="Password" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
-                    <Entry Text="{Binding Password, Mode=TwoWay}" 
+                    <Label Text="Password"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ivory}" />
+
+                    <Entry Text="{Binding Password, Mode=TwoWay}"
                            Placeholder="Enter password"
                            IsPassword="True"
                            HeightRequest="45" />
                 </VerticalStackLayout>
 
-                <!-- חיווי טעינה -->
-                <ActivityIndicator IsRunning="{Binding IsBusy}" 
-                                   IsVisible="{Binding IsBusy}" 
-                                   Color="{StaticResource Primary}"
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{StaticResource Gold}"
                                    HeightRequest="30" />
 
-                <!-- כפתור פעולה ראשי המחובר ל-ViewModel -->
-                <Button Text="Login" 
-                        Command="{Binding LoginCommand}" 
+                <Button Text="Login"
+                        Command="{Binding LoginCommand}"
                         FontAttributes="Bold"
                         CornerRadius="8"
                         HeightRequest="48"
                         Margin="0,15,0,0" />
 
-                <!-- מעבר מהיר להרשמה -->
                 <Button Text="You dont have an account yet? Register here"
                         Command="{Binding NavigateToRegisterCommand}"
                         BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}"
+                        TextColor="{StaticResource Gold}"
                         FontSize="13" />
 
             </VerticalStackLayout>
         </Border>
     </Grid>
 </ContentPage>
-    
-    

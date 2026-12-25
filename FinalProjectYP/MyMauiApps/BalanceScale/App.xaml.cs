@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿
+using Microsoft.Extensions.DependencyInjection;
 
 namespace BalanceScale
 {
@@ -6,10 +7,11 @@ namespace BalanceScale
     {
         private readonly AppShell _appShell;
 
-        public App(AppShell appShell)
+        public App(IServiceProvider serviceProvider)
         {
             InitializeComponent();
-            _appShell = appShell;
+
+            _appShell = serviceProvider.GetRequiredService<AppShell>();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

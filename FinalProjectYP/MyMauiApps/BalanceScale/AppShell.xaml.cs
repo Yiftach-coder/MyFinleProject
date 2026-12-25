@@ -39,6 +39,7 @@ namespace BalanceScale
             UpdateMenuVisibility();
 
             Navigated += (sender, args) => UpdateMenuVisibility();
+            Navigating += OnShellNavigating;
         }
 
         private void UpdateMenuVisibility()
@@ -57,6 +58,38 @@ namespace BalanceScale
             }
 
             AdminFlyoutItem.IsVisible = AppSession.IsAdmin;
+        }
+        private async void OnShellNavigating(object sender, ShellNavigatingEventArgs e)
+        {
+            string target = e.Target.Location.OriginalString;
+
+            bool isAdminPage = target.Contains("AdminPage");
+            bool isRegisteredOnlyPage =
+                target.Contains("UpdateUserDetail") ||
+                target.Contains("Statistics") ||
+                target.Contains("OnlineGameSetupPage");
+
+            if (isAdminPage && !AppSession.IsAdmin)
+            {
+                e.Cancel();
+
+                await DisplayAlertAsync(
+                    "Access Denied",
+                    "Only administrators can access this page.",
+                    "OK");
+
+                await GoToAsync("//MainPage");
+                return;
+            }
+
+            if (isRegisteredOnlyPage && AppSession.IsGuest)
+            {
+                e.Cancel();
+
+                await DisplayAlertAsync("Login Required","Please log in or create an account to access this feature.","OK");
+
+                await GoToAsync("//MainPage");
+            }
         }
         private async void OnAccountMenuItemClicked(object sender, EventArgs e)
         {

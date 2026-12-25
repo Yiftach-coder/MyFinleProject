@@ -2,133 +2,135 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="BalanceScale.Views.HowToPlayPage"
-             Title="How to Play">
+             Title="How to Play"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="18">
+    <ScrollView BackgroundColor="{StaticResource AppBackground}">
+        <VerticalStackLayout Padding="25"
+                             Spacing="18"
+                             BackgroundColor="{StaticResource AppBackground}">
 
-            <Label
-                Text="How to Play"
-                FontSize="30"
-                FontAttributes="Bold"
-                HorizontalOptions="Center" />
+            <Label Text="How to Play"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center" />
 
-            <Label
-                Text="Welcome to BalanceScale!"
-                FontSize="21"
-                FontAttributes="Bold" />
+            <Label Text="Welcome to BalanceScale!"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="Your goal is to choose the number closest to the target number. Be careful! Special rules are added as players get eliminated."
-                FontSize="16" />
+            <Label Text="Your goal is to choose the number closest to the target number. Be careful! Special rules are added as players get eliminated."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="1. Choose a Number"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="1. Choose a Number"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="Each player chooses a number between 0 and 100."
-                FontSize="16" />
+            <Label Text="Each player chooses a number between 0 and 100."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="2. Calculate the Target"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="2. Calculate the Target"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="The target is calculated by finding the average of all players' choices and multiplying it by 0.8."
-                FontSize="16" />
+            <Label Text="The target is calculated by finding the average of all players' choices and multiplying it by 0.8."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="Target = Average × 0.8"
-                FontSize="18"
-                FontAttributes="Bold"
-                HorizontalOptions="Center" />
+            <Label Text="Target = Average × 0.8"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center" />
 
-            <Label
-                Text="3. Win the Round"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="3. Win the Round"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="The player whose valid choice is closest to the target wins the round."
-                FontSize="16" />
+            <Label Text="The player whose valid choice is closest to the target wins the round."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="4. Scoring"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="4. Scoring"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="• Every player starts with 0 points.&#10;• The losing player receives a 1-point penalty.&#10;• Special Rule 2 can increase the penalty to 2 points."
-                FontSize="16" />
+            <Label Text="• Every player starts with 0 points.&#10;• The losing player receives a 1-point penalty.&#10;• Special Rule 2 can increase the penalty to 2 points."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="5. Elimination"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="5. Elimination"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="A player is eliminated when their score reaches -10."
-                FontSize="16" />
+            <Label Text="A player is eliminated when their score reaches -10."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="Special Rules"
-                FontSize="26"
-                FontAttributes="Bold"
-                HorizontalOptions="Center" />
+            <Label Text="Special Rules"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center" />
 
-            <Label
-                Text="How Special Rules Work"
-                FontSize="19"
-                FontAttributes="Bold" />
+            <Label Text="How Special Rules Work"
+                   FontSize="19"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="The game starts without any special rules. After each elimination, a new rule is added in the following order. Once activated, a rule remains active for the rest of the game."
-                FontSize="16" />
+            <Label Text="The game starts without any special rules. After each elimination, a new rule is added in the following order. Once activated, a rule remains active for the rest of the game."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="Rule 1 - Duplicate Numbers"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="Rule 1 - Duplicate Numbers"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="If two or more players choose the same number, their choices become invalid. They cannot win the round, even if their number is closest to the target. The winner is determined from the remaining eligible players."
-                FontSize="16" />
+            <Label Text="If two or more players choose the same number, their choices become invalid. They cannot win the round, even if their number is closest to the target. The winner is determined from the remaining eligible players."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="Rule 2 - Exact Target"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="Rule 2 - Exact Target"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="If a player chooses the exact target number (Average × 0.8), the other players receive a 2-point penalty instead of the usual 1-point penalty."
-                FontSize="16" />
+            <Label Text="If a player chooses the exact target number (Average × 0.8), the other players receive a 2-point penalty instead of the usual 1-point penalty."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <Label
-                Text="Rule 3 - The Final Two"
-                FontSize="20"
-                FontAttributes="Bold" />
+            <Label Text="Rule 3 - The Final Two"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}" />
 
-            <Label
-                Text="When only two players remain, if one player chooses 0, the other player can win the round by choosing 100."
-                FontSize="16" />
+            <Label Text="When only two players remain, if one player chooses 0, the other player can win the round by choosing 100."
+                   FontSize="16"
+                   TextColor="{StaticResource Ivory}" />
 
-            <BoxView HeightRequest="1" Color="Gray" />
+            <BoxView HeightRequest="1" Color="{StaticResource LCDBorder}" />
 
-            <Label
-                Text="Good luck!"
-                FontSize="26"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"
-                Margin="0,10,0,20" />
+            <Label Text="Good luck!"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,20" />
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

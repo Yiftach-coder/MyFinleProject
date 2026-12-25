@@ -5,50 +5,71 @@
              x:Class="BalanceScale.Views.UpdateUserDetail"
              x:DataType="vm:UpdateUserDetailViewModel"
              Title="{Binding Title}"
-             FlowDirection="LeftToRight">
+             FlowDirection="LeftToRight"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <ScrollView Padding="20">
+    <ScrollView Padding="20"
+                BackgroundColor="{StaticResource AppBackground}">
+
         <VerticalStackLayout Spacing="20"
                              MaximumWidthRequest="450"
                              HorizontalOptions="Center"
-                             VerticalOptions="Center">
+                             VerticalOptions="Center"
+                             BackgroundColor="{StaticResource AppBackground}">
 
             <Label Text="Update Your Details"
                    FontSize="26"
                    FontAttributes="Bold"
+                   TextColor="{StaticResource Gold}"
                    HorizontalOptions="Center"/>
 
             <Label Text="Change your details below."
                    FontSize="14"
+                   TextColor="{StaticResource Ivory}"
                    HorizontalOptions="Center"
                    HorizontalTextAlignment="Center"/>
 
             <VerticalStackLayout Spacing="5">
                 <Label Text="Username"
-                       FontAttributes="Bold"/>
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Ivory}"/>
 
                 <Entry Text="{Binding Username}"
-                       Placeholder="Enter your username"/>
+                       Placeholder="Enter your username"
+                       TextColor="{StaticResource Ivory}"
+                       PlaceholderColor="{StaticResource Gray400}"
+                       BackgroundColor="{StaticResource CardBackground}"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5">
                 <Label Text="Password"
-                        FontAttributes="Bold"/>
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Ivory}"/>
 
                 <Entry Text="{Binding Password}"
-                        Placeholder="Enter new password"/>
+                       Placeholder="Enter new password"
+                       IsPassword="True"
+                       TextColor="{StaticResource Ivory}"
+                       PlaceholderColor="{StaticResource Gray400}"
+                       BackgroundColor="{StaticResource CardBackground}"/>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5">
                 <Label Text="Confirm Password"
-                        FontAttributes="Bold"/>
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Ivory}"/>
 
                 <Entry Text="{Binding ConfirmPassword}"
-                        Placeholder="Confirm new password"/>
+                       Placeholder="Confirm new password"
+                       IsPassword="True"
+                       TextColor="{StaticResource Ivory}"
+                       PlaceholderColor="{StaticResource Gray400}"
+                       BackgroundColor="{StaticResource CardBackground}"/>
             </VerticalStackLayout>
 
             <ActivityIndicator IsRunning="{Binding IsLoading}"
-                               IsVisible="{Binding IsLoading}"/>
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource Gold}"/>
 
             <Button Text="Save Changes"
                     Command="{Binding SaveCommand}"
@@ -57,8 +78,8 @@
 
             <Button Text="Cancel"
                     Command="{Binding CancelCommand}"
-                    BackgroundColor="Gray"
-                    TextColor="White"
+                    BackgroundColor="{StaticResource Gray600}"
+                    TextColor="{StaticResource Ivory}"
                     HeightRequest="50"/>
 
         </VerticalStackLayout>

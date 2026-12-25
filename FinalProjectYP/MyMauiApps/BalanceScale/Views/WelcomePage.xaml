@@ -5,9 +5,12 @@
              x:Class="BalanceScale.Views.WelcomePage"
              x:DataType="vm:WelcomeViewModel"
              Title="Welcome"
-             FlowDirection="RightToLeft">
+             FlowDirection="RightToLeft"
+             BackgroundColor="{StaticResource AppBackground}">
 
-    <Grid Padding="20">
+    <Grid Padding="20"
+          BackgroundColor="{StaticResource AppBackground}">
+
         <Border StrokeShape="RoundRectangle 12"
                 StrokeThickness="1"
                 Stroke="{StaticResource LCDBorder}"
@@ -19,7 +22,7 @@
 
             <VerticalStackLayout Spacing="20">
 
-                <Image Source="dotnet_bot.png"
+                <Image Source="person.png"
                        HeightRequest="120"
                        HorizontalOptions="Center" />
 
@@ -27,7 +30,7 @@
                        FontSize="26"
                        FontAttributes="Bold"
                        HorizontalTextAlignment="Center"
-                       TextColor="{StaticResource Primary}" />
+                       TextColor="{StaticResource Gold}" />
 
                 <Label Text="Please select one of the following options to continue"
                        FontSize="14"
@@ -46,8 +49,8 @@
                         CornerRadius="8"
                         HeightRequest="48"
                         BackgroundColor="Transparent"
-                        TextColor="{StaticResource Primary}"
-                        BorderColor="{StaticResource Primary}"
+                        TextColor="{StaticResource Gold}"
+                        BorderColor="{StaticResource Gold}"
                         BorderWidth="1" />
 
                 <Button Text="Continue as Guest"

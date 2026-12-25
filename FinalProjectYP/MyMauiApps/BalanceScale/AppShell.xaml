@@ -32,6 +32,32 @@
             </Grid>
         </DataTemplate>
     </Shell.ItemTemplate>
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid
+            Padding="15,12"
+            ColumnDefinitions="40,*"
+            BackgroundColor="#080A08">
+
+                <Image
+                Source="{Binding FlyoutIcon}"
+                WidthRequest="24"
+                HeightRequest="24"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+                <Label
+                Grid.Column="1"
+                Text="{Binding Title}"
+                TextColor="#D8DDD1"
+                FontSize="16"
+                FontFamily="OpenSansRegular"
+                VerticalOptions="Center"
+                VerticalTextAlignment="Center" />
+
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
 
     <FlyoutItem
         Title="Menu"
@@ -79,7 +105,8 @@
         Clicked="OnAccountMenuItemClicked" />
 
     <Shell.FlyoutFooter>
-        <Button
+        <Grid Padding="0,0,0,15">
+            <Button
             Text="Settings"
             ImageSource="settingssmall.png"
             ContentLayout="Left,10"
@@ -90,6 +117,7 @@
             BackgroundColor="Transparent"
             TextColor="#D8DDD1"
             Clicked="OnSettingsClicked" />
+        </Grid>
     </Shell.FlyoutFooter>
 
 </Shell>
